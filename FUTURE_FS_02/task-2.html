@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadFlow CRM – Pro Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   THEME TOKENS
+═══════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg: #080b18;
+  --surface: #0f1322;
+  --card: #141828;
+  --card2: #1a1f35;
+  --border: #1f2640;
+  --border2: #2a3255;
+  --text: #e8eaf6;
+  --muted: #7a84a8;
+  --dim: #3d4870;
+  --shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+[data-theme="light"] {
+  --bg: #f0f2ff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card2: #f7f8ff;
+  --border: #e2e5f7;
+  --border2: #cdd2f0;
+  --text: #1a1f3a;
+  --muted: #6b74a0;
+  --dim: #b0b8d8;
+  --shadow: 0 8px 40px rgba(100,110,200,0.12);
+}
+:root {
+  --purple: #7c5cfc;
+  --violet: #9b74ff;
+  --cyan: #00d4ff;
+  --green: #00e5a0;
+  --orange: #ff8c42;
+  --pink: #ff4d8d;
+  --yellow: #ffd166;
+  --red: #ff3b5c;
+  --teal: #00c9b1;
+  --indigo: #5b7cfa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ═══ ANIMATED BG ORBS ═══ */
+.bg-orbs {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.06;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+.orb1 { width: 500px; height: 500px; background: var(--purple); top: -100px; left: -100px; animation-delay: 0s; }
+.orb2 { width: 400px; height: 400px; background: var(--cyan); top: 200px; right: -80px; animation-delay: -4s; }
+.orb3 { width: 300px; height: 300px; background: var(--pink); bottom: 100px; left: 300px; animation-delay: -8s; }
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 252px; height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 200;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.logo {
+  padding: 26px 22px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.logo-mark { display: flex; align-items: center; gap: 11px; }
+.logo-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 16px rgba(124,92,252,0.4);
+}
+.logo-text {
+  font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 800;
+  background: linear-gradient(135deg, var(--violet), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.logo-version {
+  font-size: 9.5px; color: var(--muted); margin-top: 2px;
+  letter-spacing: 1.8px; text-transform: uppercase;
+}
+
+.nav { padding: 18px 10px; flex: 1; overflow-y: auto; }
+.nav-label {
+  font-size: 9.5px; color: var(--dim); text-transform: uppercase;
+  letter-spacing: 1.5px; padding: 0 12px; margin: 10px 0 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  cursor: pointer; transition: all 0.2s; margin-bottom: 2px;
+  position: relative;
+}
+.nav-item:hover { background: var(--card); color: var(--text); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(124,92,252,0.18), rgba(0,212,255,0.08));
+  color: var(--violet);
+}
+.nav-item.active::before {
+  content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(to bottom, var(--purple), var(--cyan));
+}
+.nav-icon { width: 20px; text-align: center; font-size: 15px; }
+.nav-badge {
+  margin-left: auto; color: white; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+}
+.nav-badge.orange { background: linear-gradient(135deg, var(--orange), var(--yellow)); }
+
+.sidebar-divider { height: 1px; background: var(--border); margin: 6px 12px; }
+
+.sidebar-footer { padding: 14px 10px; border-top: 1px solid var(--border); }
+.user-card {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--card2); cursor: pointer;
+  transition: background 0.2s;
+}
+.user-card:hover { background: var(--card); }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.user-name { font-size: 13px; font-weight: 600; }
+.user-role { font-size: 11px; color: var(--muted); margin-top: 1px; display: flex; align-items: center; gap: 4px; }
+
+/* ═══ MAIN ═══ */
+.main {
+  margin-left: 252px;
+  padding: 28px 32px;
+  min-height: 100vh;
+  position: relative; z-index: 1;
+}
+
+/* ═══ TOPBAR ═══ */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.page-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; }
+.page-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 14px;
+  transition: border-color 0.2s;
+}
+.search-wrap:focus-within { border-color: var(--purple); }
+.search-wrap input {
+  background: none; border: none; outline: none;
+  color: var(--text); font-size: 13px; width: 170px;
+  font-family: 'Inter', sans-serif;
+}
+.search-wrap input::placeholder { color: var(--dim); }
+
+.icon-circle {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; cursor: pointer; transition: all 0.2s;
+}
+.icon-circle:hover { border-color: var(--purple); background: rgba(124,92,252,0.1); }
+
+.btn {
+  padding: 9px 18px; border-radius: 10px; font-size: 13px;
+  font-weight: 600; cursor: pointer; border: none;
+  display: flex; align-items: center; gap: 7px; transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+  color: white; box-shadow: 0 4px 20px rgba(124,92,252,0.35);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(124,92,252,0.5); }
+.btn-success { background: linear-gradient(135deg, var(--green), var(--teal)); color: #0a1a15; }
+.btn-danger { background: linear-gradient(135deg, var(--red), var(--pink)); color: white; }
+
+/* ═══ VIEWS ═══ */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ═══ STAT CARDS ═══ */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 22px;
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.stat-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: 16px;
+  opacity: 0; transition: opacity 0.3s;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+}
+.stat-card:hover::after { opacity: 1; }
+.stat-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 16px 16px 0 0;
+}
+.stat-bar.p { background: linear-gradient(90deg, var(--purple), var(--violet)); }
+.stat-bar.c { background: linear-gradient(90deg, var(--cyan), var(--teal)); }
+.stat-bar.o { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+.stat-bar.g { background: linear-gradient(90deg, var(--green), var(--teal)); }
+.stat-bar.r { background: linear-gradient(90deg, var(--red), var(--pink)); }
+
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+.stat-value { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; }
+.stat-meta { font-size: 11.5px; color: var(--muted); margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+.up { color: var(--green); font-weight: 700; }
+.dn { color: var(--pink); font-weight: 700; }
+.stat-emoji { position: absolute; right: 18px; bottom: 14px; font-size: 28px; opacity: 0.13; }
+
+/* ═══ CONVERSION RATE CARD ═══ */
+.cr-ring {
+  width: 56px; height: 56px; position: relative; flex-shrink: 0;
+}
+.cr-ring svg { transform: rotate(-90deg); }
+.cr-ring .track { fill: none; stroke: var(--border); stroke-width: 5; }
+.cr-ring .fill { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.cr-label {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 11px; font-weight: 700;
+}
+
+/* ═══ CHARTS ROW ═══ */
+.charts-row {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px;
+  margin-bottom: 24px;
+}
+.chart-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px 24px;
+}
+.chart-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.chart-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 18px; }
+
+/* BAR CHART */
+.bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 110px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.bar-fill {
+  width: 100%; border-radius: 6px 6px 0 0;
+  min-height: 4px; transition: height 0.8s ease;
+  position: relative; cursor: pointer;
+}
+.bar-fill:hover { filter: brightness(1.2); }
+.bar-fill .bar-tip {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: var(--card2); border: 1px solid var(--border);
+  padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.bar-fill:hover .bar-tip { opacity: 1; }
+.bar-label { font-size: 9.5px; color: var(--dim); text-align: center; }
+
+/* DONUT */
+.donut-wrap { display: flex; align-items: center; gap: 20px; }
+.donut-svg { flex-shrink: 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-count { margin-left: auto; font-weight: 700; font-size: 13px; }
+
+/* FUNNEL */
+.funnel { display: flex; flex-direction: column; gap: 6px; }
+.funnel-row { display: flex; align-items: center; gap: 10px; }
+.funnel-label { font-size: 11.5px; color: var(--muted); width: 72px; flex-shrink: 0; }
+.funnel-bg { flex: 1; height: 22px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+.funnel-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.9); transition: width 1s ease; }
+.funnel-pct { font-size: 11px; font-weight: 700; width: 34px; text-align: right; }
+
+/* ═══ TABS ═══ */
+.view-tabs {
+  display: flex; gap: 4px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 4px; margin-bottom: 18px; width: fit-content;
+}
+.view-tab {
+  padding: 7px 16px; border-radius: 8px; font-size: 12.5px;
+  font-weight: 600; cursor: pointer; color: var(--muted);
+  transition: all 0.2s; border: none; background: transparent;
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Inter', sans-serif;
+}
+.view-tab.active { background: var(--purple); color: white; box-shadow: 0 2px 12px rgba(124,92,252,0.4); }
+.view-tab:not(.active):hover { color: var(--text); }
+
+/* ═══ FILTER BAR ═══ */
+.filter-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.filter-chip {
+  padding: 6px 14px; border-radius: 20px; font-size: 12px;
+  font-weight: 600; cursor: pointer; border: 1px solid var(--border);
+  color: var(--muted); background: transparent; transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.filter-chip:hover { border-color: var(--purple); color: var(--violet); }
+.filter-chip.active { background: var(--purple); border-color: var(--purple); color: white; }
+.filter-chip.chip-new.active { background: var(--yellow); border-color: var(--yellow); color: #1a1200; }
+.filter-chip.chip-contacted.active { background: var(--cyan); border-color: var(--cyan); color: #001a22; }
+.filter-chip.chip-converted.active { background: var(--green); border-color: var(--green); color: #001a0f; }
+.filter-chip.chip-lost.active { background: var(--pink); border-color: var(--pink); color: white; }
+
+.spacer { flex: 1; }
+.sort-select {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); font-size: 12px; padding: 7px 12px;
+  border-radius: 8px; outline: none; font-family: 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+/* ═══ TABLE ═══ */
+.table-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+}
+.table-head-bar {
+  padding: 16px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.table-title { font-family: 'Syne', sans-serif; font-size: 14.5px; font-weight: 700; }
+.table-actions { display: flex; gap: 8px; align-items: center; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 11px 18px; text-align: left; font-size: 10.5px; font-weight: 700;
+  color: var(--dim); text-transform: uppercase; letter-spacing: 0.9px;
+  background: rgba(0,0,0,0.05); border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select: none; white-space: nowrap;
+}
+th:hover { color: var(--muted); }
+th .sort-arrow { margin-left: 4px; opacity: 0.5; }
+td {
+  padding: 14px 18px; font-size: 13.5px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(124,92,252,0.04); }
+
+.lead-info .name { font-weight: 600; }
+.lead-info .email { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.lead-info .company { font-size: 11px; color: var(--dim); margin-top: 1px; }
+
+/* PRIORITY */
+.priority-dot {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 700;
+}
+.pd-hot { color: var(--red); }
+.pd-warm { color: var(--orange); }
+.pd-cold { color: var(--cyan); }
+
+/* SCORE BAR */
+.score-wrap { display: flex; align-items: center; gap: 8px; }
+.score-bar-bg { width: 60px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 3px; }
+.score-num { font-size: 12px; font-weight: 700; width: 26px; }
+
+/* BADGES */
+.source-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+}
+.source-badge.website { background: rgba(0,212,255,0.12); color: var(--cyan); }
+.source-badge.linkedin { background: rgba(124,92,252,0.12); color: var(--violet); }
+.source-badge.referral { background: rgba(0,229,160,0.12); color: var(--green); }
+.source-badge.instagram { background: rgba(255,77,141,0.12); color: var(--pink); }
+.source-badge.email { background: rgba(255,209,102,0.12); color: var(--yellow); }
+.source-badge.google { background: rgba(255,140,66,0.12); color: var(--orange); }
+.source-badge.twitter { background: rgba(91,124,250,0.12); color: var(--indigo); }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
+}
+.status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.status-pill.new { background: rgba(255,209,102,0.12); color: var(--yellow); border-color: rgba(255,209,102,0.25); }
+.status-pill.new::before { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
+.status-pill.contacted { background: rgba(0,212,255,0.12); color: var(--cyan); border-color: rgba(0,212,255,0.25); }
+.status-pill.contacted::before { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+.status-pill.converted { background: rgba(0,229,160,0.12); color: var(--green); border-color: rgba(0,229,160,0.25); }
+.status-pill.converted::before { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.status-pill.lost { background: rgba(255,77,141,0.12); color: var(--pink); border-color: rgba(255,77,141,0.25); }
+.status-pill.lost::before { background: var(--pink); box-shadow: 0 0 6px var(--pink); }
+
+.action-btns { display: flex; gap: 5px; }
+.iBtn {
+  width: 29px; height: 29px; border-radius: 7px;
+  background: var(--card2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; cursor: pointer; transition: all 0.15s; color: var(--muted);
+}
+.iBtn:hover { border-color: var(--purple); color: var(--violet); background: rgba(124,92,252,0.1); }
+.iBtn.del:hover { border-color: var(--red); color: var(--red); background: rgba(255,59,92,0.1); }
+
+/* EMPTY */
+.empty-row td { text-align: center; padding: 50px; }
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--dim); }
+.empty-icon { font-size: 40px; opacity: 0.4; }
+
+/* ═══ KANBAN ═══ */
+.kanban-board {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  align-items: start;
+}
+.kanban-col {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; min-height: 200px;
+}
+.kanban-col-head {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+}
+.kanban-col-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+.kanban-count {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+}
+.kcol-new .kanban-col-head { background: rgba(255,209,102,0.06); }
+.kcol-new .kanban-count { background: rgba(255,209,102,0.15); color: var(--yellow); }
+.kcol-contacted .kanban-col-head { background: rgba(0,212,255,0.06); }
+.kcol-contacted .kanban-count { background: rgba(0,212,255,0.15); color: var(--cyan); }
+.kcol-converted .kanban-col-head { background: rgba(0,229,160,0.06); }
+.kcol-converted .kanban-count { background: rgba(0,229,160,0.15); color: var(--green); }
+.kcol-lost .kanban-col-head { background: rgba(255,77,141,0.06); }
+.kcol-lost .kanban-count { background: rgba(255,77,141,0.15); color: var(--pink); }
+
+.kanban-cards { padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 80px; }
+
+.k-card {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 13px 14px; cursor: pointer;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.k-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+.kcol-new .k-card::before { background: var(--yellow); }
+.kcol-contacted .k-card::before { background: var(--cyan); }
+.kcol-converted .k-card::before { background: var(--green); }
+.kcol-lost .k-card::before { background: var(--pink); }
+.k-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border2); }
+.k-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.k-company { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.k-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.k-source { font-size: 11px; }
+.k-score { font-size: 11px; font-weight: 700; }
+.k-notes-icon { font-size: 10.5px; color: var(--dim); display: flex; align-items: center; gap: 3px; }
+
+/* ═══ ANALYTICS ═══ */
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+.analytics-big { grid-column: 1 / -1; }
+.metric-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.metric-tile {
+  flex: 1; min-width: 130px; background: var(--card2);
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+}
+.metric-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.metric-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+.metric-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* SOURCE PIE (reimagined as horizontal bars) */
+.src-bar-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.src-bar-row { display: flex; align-items: center; gap: 10px; }
+.src-bar-name { font-size: 12px; width: 76px; color: var(--muted); }
+.src-bar-bg { flex: 1; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.src-bar-fill { height: 100%; border-radius: 5px; transition: width 1s ease; }
+.src-bar-val { font-size: 11.5px; font-weight: 700; width: 30px; text-align: right; }
+
+/* ═══ EMAIL TEMPLATE MODAL ═══ */
+.template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.tpl-card {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; cursor: pointer;
+  transition: all 0.2s;
+}
+.tpl-card:hover, .tpl-card.selected { border-color: var(--purple); background: rgba(124,92,252,0.08); }
+.tpl-icon { font-size: 20px; margin-bottom: 6px; }
+.tpl-name { font-size: 12.5px; font-weight: 700; }
+.tpl-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ═══ MODAL ═══ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 20px; width: 540px; max-height: 88vh;
+  overflow-y: auto; box-shadow: 0 30px 90px rgba(0,0,0,0.5);
+  transform: scale(0.95) translateY(10px); transition: transform 0.25s;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+.modal.wide { width: 680px; }
+.modal-head {
+  padding: 22px 26px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; background: var(--card); z-index: 10;
+}
+.modal-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; }
+.modal-close { cursor: pointer; font-size: 18px; color: var(--muted); background: none; border: none; padding: 4px 8px; border-radius: 6px; transition: all 0.2s; }
+.modal-close:hover { background: rgba(255,59,92,0.1); color: var(--red); }
+.modal-body { padding: 22px 26px; }
+.modal-foot { padding: 14px 26px 22px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+input, select, textarea {
+  background: var(--card2); border: 1px solid var(--border);
+  color: var(--text); font-family: 'Inter', sans-serif;
+  font-size: 13.5px; padding: 10px 13px; border-radius: 10px;
+  outline: none; transition: border-color 0.2s; width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,92,252,0.12); }
+textarea { resize: vertical; min-height: 76px; }
+select option { background: var(--card); }
+
+.btn-ghost {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 9px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+/* ═══ DETAIL PANEL ═══ */
+.detail-hero {
+  padding: 24px 26px;
+  background: linear-gradient(135deg, rgba(124,92,252,0.1), rgba(0,212,255,0.04));
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.big-av {
+  width: 54px; height: 54px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: white;
+  flex-shrink: 0;
+}
+.d-name { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; }
+.d-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.d-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+
+.sec-head {
+  font-size: 10.5px; font-weight: 700; color: var(--dim);
+  text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.info-tile {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 14px;
+}
+.info-tile .it-label { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+.info-tile .it-val { font-size: 13.5px; font-weight: 600; }
+
+.status-opt-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.s-opt {
+  padding: 6px 14px; border-radius: 8px; font-size: 12px;
+  font-weight: 600; cursor: pointer; border: 1px solid var(--border);
+  background: transparent; color: var(--muted); transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.s-opt.active { background: var(--purple); border-color: var(--purple); color: white; }
+.s-opt:hover:not(.active) { border-color: var(--purple); color: var(--violet); }
+
+.notes-list { display: flex; flex-direction: column; gap: 8px; }
+.note-card {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 13px;
+}
+.note-txt { font-size: 13px; line-height: 1.5; }
+.note-time { font-size: 10.5px; color: var(--dim); margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+.note-add { display: flex; gap: 8px; margin-top: 10px; }
+
+.score-editor { display: flex; align-items: center; gap: 12px; }
+.score-slider { flex: 1; accent-color: var(--purple); cursor: pointer; }
+.score-display {
+  width: 46px; height: 46px; border-radius: 12px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800;
+  border: 2px solid var(--purple); background: rgba(124,92,252,0.12);
+  color: var(--violet);
+}
+
+/* ═══ QUICK EMAIL ═══ */
+.email-preview {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px; margin-top: 10px;
+  font-size: 13px; line-height: 1.6; color: var(--muted);
+  white-space: pre-wrap; font-family: 'Inter', sans-serif;
+}
+
+/* ═══ TOAST ═══ */
+.toast-stack { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column-reverse; gap: 8px; }
+.toast {
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 13px 18px; font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  display: flex; align-items: center; gap: 10px;
+  transform: translateX(120%); transition: transform 0.3s;
+  pointer-events: none; min-width: 240px; max-width: 320px;
+}
+.toast.show { transform: translateX(0); pointer-events: all; }
+.toast-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ═══ MISC ═══ */
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+.live-dot { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s ease-in-out infinite; }
+
+.progress-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+.prog-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+.prog-label { font-size: 11px; color: var(--muted); margin-bottom: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.pipe-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pipe-name { font-size: 12px; width: 80px; color: var(--muted); }
+.pipe-bg { flex: 1; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.pipe-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+.pipe-val { font-size: 12px; font-weight: 700; width: 24px; text-align: right; }
+
+.activity-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.activity-txt { font-size: 12px; line-height: 1.4; }
+.activity-time { font-size: 10.5px; color: var(--dim); margin-top: 2px; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.chip-hot { background: rgba(255,59,92,0.15); color: var(--red); }
+.chip-warm { background: rgba(255,140,66,0.15); color: var(--orange); }
+.chip-cold { background: rgba(0,212,255,0.12); color: var(--cyan); }
+
+.export-row { display: flex; gap: 8px; margin-bottom: 16px; }
+
+/* DARK/LIGHT toggle */
+.theme-toggle {
+  display: flex; align-items: center; gap: 0;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.theme-btn {
+  padding: 7px 12px; font-size: 14px; cursor: pointer;
+  background: none; border: none; transition: background 0.2s;
+  color: var(--muted);
+}
+.theme-btn.on { background: var(--card2); color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <div class="logo-icon">🚀</div>
+      <div>
+        <div class="logo-text">LeadFlow</div>
+        <div class="logo-version">Pro CRM v2.0</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-label">Menu</div>
+    <div class="nav-item active" onclick="switchView('dashboard',this)">
+      <span class="nav-icon">📊</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="switchView('leads',this)">
+      <span class="nav-icon">👥</span> All Leads
+      <span class="nav-badge" id="nav-badge">12</span>
+    </div>
+    <div class="nav-item" onclick="switchView('kanban',this)">
+      <span class="nav-icon">🗂️</span> Kanban Board
+    </div>
+    <div class="nav-item" onclick="switchView('analytics',this)">
+      <span class="nav-icon">📈</span> Analytics
+    </div>
+    <div class="nav-item" onclick="switchView('followup',this)">
+      <span class="nav-icon">📅</span> Follow-Ups
+      <span class="nav-badge orange" id="fu-badge">0</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="nav-label">Tools</div>
+    <div class="nav-item" onclick="openEmailTpl()">
+      <span class="nav-icon">✉️</span> Email Templates
+    </div>
+    <div class="nav-item" onclick="exportCSV()">
+      <span class="nav-icon">⬇️</span> Export CSV
+    </div>
+    <div class="nav-item" onclick="switchView('settings',this)">
+      <span class="nav-icon">⚙️</span> Settings
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div style="display:flex;justify-content:center;margin-bottom:10px">
+      <div class="theme-toggle">
+        <button class="theme-btn on" id="tbDark" onclick="setTheme('dark')">🌙</button>
+        <button class="theme-btn" id="tbLight" onclick="setTheme('light')">☀️</button>
+      </div>
+    </div>
+    <div class="user-card">
+      <div class="avatar">AD</div>
+      <div>
+        <div class="user-name">Admin User</div>
+        <div class="user-role"><span class="live-dot"></span>&nbsp;Active Session</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="page-title" id="page-title">📊 Dashboard</div>
+      <div class="page-sub" id="page-sub">Overview of your lead pipeline</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input placeholder="Search leads, companies…" oninput="globalSearch(this.value)" id="globalSearchInput">
+      </div>
+      <div class="icon-circle" onclick="openEmailTpl()" title="Email Templates">✉️</div>
+      <div class="icon-circle" onclick="exportCSV()" title="Export CSV">⬇️</div>
+      <button class="btn btn-primary" onclick="openAddModal()">＋ Add Lead</button>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD VIEW ═══ -->
+  <div class="view active" id="view-dashboard">
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card" onclick="switchViewByName('leads');setFilterFromStat('all')">
+        <div class="stat-bar p"></div>
+        <div class="stat-label">Total Leads</div>
+        <div class="stat-value" id="s-total">12</div>
+        <div class="stat-meta"><span class="up">↑ 18%</span> this month</div>
+        <div class="stat-emoji">👥</div>
+      </div>
+      <div class="stat-card" onclick="switchViewByName('leads');setFilterFromStat('new')">
+        <div class="stat-bar c"></div>
+        <div class="stat-label">New</div>
+        <div class="stat-value" id="s-new">0</div>
+        <div class="stat-meta"><span class="up">↑ 5</span> this week</div>
+        <div class="stat-emoji">✨</div>
+      </div>
+      <div class="stat-card" onclick="switchViewByName('leads');setFilterFromStat('contacted')">
+        <div class="stat-bar o"></div>
+        <div class="stat-label">Contacted</div>
+        <div class="stat-value" id="s-contacted">0</div>
+        <div class="stat-meta"><span class="up">↑ 3</span> this week</div>
+        <div class="stat-emoji">📞</div>
+      </div>
+      <div class="stat-card" onclick="switchViewByName('leads');setFilterFromStat('converted')">
+        <div class="stat-bar g"></div>
+        <div class="stat-label">Converted</div>
+        <div class="stat-value" id="s-converted">0</div>
+        <div class="stat-meta"><span class="up">↑ 2</span> this month</div>
+        <div class="stat-emoji">🎉</div>
+      </div>
+      <div class="stat-card" onclick="switchViewByName('leads');setFilterFromStat('lost')">
+        <div class="stat-bar r"></div>
+        <div class="stat-label">Lost</div>
+        <div class="stat-value" id="s-lost">0</div>
+        <div class="stat-meta"><span class="dn">↓ 1</span> this week</div>
+        <div class="stat-emoji">💔</div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      <!-- Bar Chart -->
+      <div class="chart-card">
+        <div class="chart-title">Leads by Month</div>
+        <div class="chart-sub">Activity over the last 6 months</div>
+        <div class="bar-chart" id="bar-chart"></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:3px;background:var(--purple);display:inline-block"></span>Leads</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:3px;background:var(--green);display:inline-block"></span>Conversions</span>
+        </div>
+      </div>
+      <!-- Donut -->
+      <div class="chart-card">
+        <div class="chart-title">Status Breakdown</div>
+        <div class="chart-sub">Current pipeline split</div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" width="96" height="96" viewBox="0 0 96 96">
+            <circle class="track" cx="48" cy="48" r="40" />
+            <circle id="d-new" class="fill" cx="48" cy="48" r="40" stroke="var(--yellow)" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+            <circle id="d-con" class="fill" cx="48" cy="48" r="40" stroke="var(--cyan)" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+            <circle id="d-cvt" class="fill" cx="48" cy="48" r="40" stroke="var(--green)" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+            <circle id="d-lst" class="fill" cx="48" cy="48" r="40" stroke="var(--pink)" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+          </svg>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+      </div>
+      <!-- Funnel -->
+      <div class="chart-card">
+        <div class="chart-title">Conversion Funnel</div>
+        <div class="chart-sub">Lead to client journey</div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+    </div>
+
+    <!-- PIPELINE + ACTIVITY -->
+    <div class="progress-row">
+      <div class="prog-card">
+        <div class="prog-label">📊 Pipeline Ratio</div>
+        <div id="pipeline-bars"></div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-label">⚡ Recent Activity</div>
+        <div id="activity-feed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ LEADS TABLE VIEW ═══ -->
+  <div class="view" id="view-leads">
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-chip chip-new" onclick="setFilter('new',this)">✨ New</button>
+      <button class="filter-chip chip-contacted" onclick="setFilter('contacted',this)">📞 Contacted</button>
+      <button class="filter-chip chip-converted" onclick="setFilter('converted',this)">🎉 Converted</button>
+      <button class="filter-chip chip-lost" onclick="setFilter('lost',this)">💔 Lost</button>
+      <div class="spacer"></div>
+      <select class="sort-select" onchange="sortLeads(this.value)">
+        <option value="date-desc">Newest First</option>
+        <option value="date-asc">Oldest First</option>
+        <option value="name">Name A–Z</option>
+        <option value="score-desc">Score ↓</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-head-bar">
+        <div class="table-title">All Leads <span style="font-size:12px;font-weight:400;color:var(--muted)" id="table-count"></span></div>
+        <div class="table-actions">
+          <div class="icon-circle" onclick="exportCSV()" title="Export CSV" style="width:auto;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--muted);gap:5px;display:flex;">⬇️ Export</div>
+          <span style="font-size:12px;color:var(--muted)"><span class="live-dot"></span> Live</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortLeads('name')">Lead ↕</th>
+            <th>Priority</th>
+            <th>Score</th>
+            <th>Source</th>
+            <th onclick="sortLeads('status')">Status ↕</th>
+            <th onclick="sortLeads('date-desc')">Date ↕</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="leads-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ KANBAN VIEW ═══ -->
+  <div class="view" id="view-kanban">
+    <div class="kanban-board">
+      <div class="kanban-col kcol-new">
+        <div class="kanban-col-head">
+          <div class="kanban-col-title">✨ New <span class="kanban-count" id="kc-new">0</span></div>
+        </div>
+        <div class="kanban-cards" id="k-new"></div>
+      </div>
+      <div class="kanban-col kcol-contacted">
+        <div class="kanban-col-head">
+          <div class="kanban-col-title">📞 Contacted <span class="kanban-count" id="kc-contacted">0</span></div>
+        </div>
+        <div class="kanban-cards" id="k-contacted"></div>
+      </div>
+      <div class="kanban-col kcol-converted">
+        <div class="kanban-col-head">
+          <div class="kanban-col-title">🎉 Converted <span class="kanban-count" id="kc-converted">0</span></div>
+        </div>
+        <div class="kanban-cards" id="k-converted"></div>
+      </div>
+      <div class="kanban-col kcol-lost">
+        <div class="kanban-col-head">
+          <div class="kanban-col-title">💔 Lost <span class="kanban-count" id="kc-lost">0</span></div>
+        </div>
+        <div class="kanban-cards" id="k-lost"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ANALYTICS VIEW ═══ -->
+  <div class="view" id="view-analytics">
+    <div class="metric-row" style="margin-bottom:22px">
+      <div class="metric-tile">
+        <div class="metric-label">Conversion Rate</div>
+        <div class="metric-val" id="a-conv-rate">0%</div>
+        <div class="metric-sub">leads → clients</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Avg Lead Score</div>
+        <div class="metric-val" id="a-avg-score">0</div>
+        <div class="metric-sub">out of 100</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Hot Leads</div>
+        <div class="metric-val" id="a-hot">0</div>
+        <div class="metric-sub">score ≥ 70</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Need Follow-Up</div>
+        <div class="metric-val" id="a-fu">0</div>
+        <div class="metric-sub">contacted, pending</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Top Source</div>
+        <div class="metric-val" id="a-top-src" style="font-size:18px">—</div>
+        <div class="metric-sub">highest leads</div>
+      </div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <div class="chart-title">Leads by Source</div>
+        <div class="chart-sub">Where your leads come from</div>
+        <div class="src-bar-list" id="src-bars"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Priority Distribution</div>
+        <div class="chart-sub">Hot / Warm / Cold breakdown</div>
+        <div id="priority-dist" style="margin-top:10px"></div>
+      </div>
+      <div class="chart-card analytics-big">
+        <div class="chart-title">Monthly Lead Trend</div>
+        <div class="chart-sub">Last 6 months activity</div>
+        <div class="bar-chart" id="analytics-bar" style="height:130px;margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOLLOW-UP VIEW ═══ -->
+  <div class="view" id="view-followup">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+      <div class="table-head-bar">
+        <div class="table-title">📅 Leads Needing Follow-Up</div>
+        <span style="font-size:12px;color:var(--muted)">Contacted leads with no conversion</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Lead</th><th>Source</th><th>Score</th><th>Date Added</th><th>Notes</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="fu-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ SETTINGS VIEW ═══ -->
+  <div class="view" id="view-settings">
+    <div style="max-width:520px">
+      <div class="chart-card" style="margin-bottom:18px">
+        <div class="chart-title" style="margin-bottom:14px">🎨 Appearance</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:13.5px;font-weight:600">Theme</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">Switch between dark and light mode</div>
+          </div>
+          <div class="theme-toggle">
+            <button class="theme-btn on" id="stbDark" onclick="setTheme('dark')">🌙 Dark</button>
+            <button class="theme-btn" id="stbLight" onclick="setTheme('light')">☀️ Light</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-bottom:18px">
+        <div class="chart-title" style="margin-bottom:14px">📦 Data</div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="exportCSV()">⬇️ Export All Leads (CSV)</button>
+          <button class="btn-ghost btn" onclick="if(confirm('Reset all leads to demo data?'))initData()">🔄 Reset Demo Data</button>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title" style="margin-bottom:6px">ℹ️ About</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">LeadFlow CRM Pro v2.0 — Built as part of Future Interns Full Stack Task 2. Features: Lead management, Kanban board, Analytics, Email templates, CSV export, Lead scoring, Priority tagging, Dark/Light mode.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ ADD LEAD MODAL ═══ -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">➕ Add New Lead</div>
+      <button class="modal-close" onclick="closeModal('modal-add')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name *</label><input id="f-name" placeholder="e.g. Priya Sharma"></div>
+        <div class="form-group"><label>Email *</label><input id="f-email" type="email" placeholder="priya@company.com"></div>
+        <div class="form-group"><label>Phone</label><input id="f-phone" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label>Company</label><input id="f-company" placeholder="Company name"></div>
+        <div class="form-group">
+          <label>Source</label>
+          <select id="f-source">
+            <option>Website</option><option>LinkedIn</option><option>Referral</option>
+            <option>Instagram</option><option>Email</option><option>Google</option><option>Twitter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="f-status">
+            <option value="new">New</option><option value="contacted">Contacted</option>
+            <option value="converted">Converted</option><option value="lost">Lost</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="f-priority">
+            <option value="warm">🔶 Warm</option>
+            <option value="hot">🔥 Hot</option>
+            <option value="cold">❄️ Cold</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Lead Score (0–100)</label>
+          <input id="f-score" type="number" min="0" max="100" value="50" placeholder="50">
+        </div>
+        <div class="form-group full"><label>Initial Notes</label><textarea id="f-notes" placeholder="What are they looking for? Budget? Timeline?"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('modal-add')">Cancel</button>
+      <button class="btn btn-primary" onclick="addLead()">💾 Save Lead</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="modal-title">👤 Lead Details</div>
+      <button class="modal-close" onclick="closeModal('modal-detail')">✕</button>
+    </div>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- ═══ EMAIL TEMPLATE MODAL ═══ -->
+<div class="modal-overlay" id="modal-email">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="modal-title">✉️ Email Templates</div>
+      <button class="modal-close" onclick="closeModal('modal-email')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="template-grid" id="tpl-grid"></div>
+      <div style="margin-bottom:12px">
+        <label style="display:block;margin-bottom:6px">To</label>
+        <input id="tpl-to" placeholder="lead@email.com" style="margin-bottom:10px">
+        <label style="display:block;margin-bottom:6px">Subject</label>
+        <input id="tpl-subject" placeholder="Email subject">
+      </div>
+      <label style="display:block;margin-bottom:6px">Preview</label>
+      <div class="email-preview" id="tpl-preview">Select a template to preview…</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('modal-email')">Close</button>
+      <button class="btn btn-primary" onclick="sendEmail()">📨 Copy & Open Mail</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA
+═══════════════════════════════════ */
+let leads = [
+  {id:1,name:'Priya Sharma',email:'priya@bloom.io',phone:'+91 98765 43210',source:'Website',status:'new',company:'Bloom Studios',priority:'hot',score:85,notes:['Interested in logo + brand kit. Budget ₹25K.','Responded to intro email within 2 hrs.'],date:'2026-06-24'},
+  {id:2,name:'Rahul Mehta',email:'rahul@nexatech.in',phone:'+91 87654 32109',source:'LinkedIn',status:'contacted',company:'NexaTech',priority:'warm',score:62,notes:['Looking for full website redesign. Sent proposal.'],date:'2026-06-22'},
+  {id:3,name:'Sara Johnson',email:'sara@creativelab.co',phone:'+1 415 555 0192',source:'Referral',status:'converted',company:'CreativeLab',priority:'hot',score:95,notes:['Referred by Amit. Signed ₹80K contract.','App UI project kicked off.'],date:'2026-06-20'},
+  {id:4,name:'Arjun Kapoor',email:'arjun@startuphub.com',phone:'+91 77665 54432',source:'Instagram',status:'new',company:'StartupHub',priority:'cold',score:30,notes:[],date:'2026-06-19'},
+  {id:5,name:'Emily Chen',email:'emily@digitaledge.com',phone:'+1 646 555 8833',source:'Email',status:'contacted',company:'Digital Edge',priority:'warm',score:55,notes:['Wants monthly retainer for social content.'],date:'2026-06-17'},
+  {id:6,name:'Vikram Singh',email:'vikram@techwave.in',phone:'+91 90001 22334',source:'Website',status:'converted',company:'TechWave',priority:'hot',score:91,notes:['Converted after demo call. 3-month project signed.'],date:'2026-06-15'},
+  {id:7,name:'Meena Patel',email:'meena@fashionista.in',phone:'+91 98112 33445',source:'Instagram',status:'new',company:'Fashionista',priority:'warm',score:48,notes:['DM on Instagram. Needs e-commerce build.'],date:'2026-06-14'},
+  {id:8,name:'James Liu',email:'james@growww.co',phone:'+65 9123 4567',source:'LinkedIn',status:'lost',company:'Growww Co',priority:'cold',score:20,notes:['Went with a different agency. Price was too high.'],date:'2026-06-12'},
+  {id:9,name:'Ananya Roy',email:'ananya@designo.co',phone:'+91 87710 99887',source:'Referral',status:'contacted',company:'Designo',priority:'warm',score:67,notes:['Sent proposal. Waiting for board approval.'],date:'2026-06-10'},
+  {id:10,name:'Carlos Reyes',email:'carlos@lunchbox.mx',phone:'+52 55 1234 5678',source:'Google',status:'new',company:'Lunchbox MX',priority:'cold',score:35,notes:[],date:'2026-06-08'},
+  {id:11,name:'Sunita Das',email:'sunita@greenleaf.in',phone:'+91 94432 11009',source:'Email',status:'contacted',company:'GreenLeaf',priority:'warm',score:58,notes:['Needs sustainability-focused brand refresh.'],date:'2026-06-06'},
+  {id:12,name:'Noah Williams',email:'noah@buildfast.io',phone:'+1 312 555 9900',source:'LinkedIn',status:'converted',company:'BuildFast',priority:'hot',score:98,notes:['₹1.2L project signed this week 🎉'],date:'2026-06-03'},
+];
+
+let activities = [
+  {text:'Priya Sharma submitted a contact form',time:'2 hrs ago',color:'var(--yellow)'},
+  {text:'Noah Williams converted to client 🎉',time:'1 day ago',color:'var(--green)'},
+  {text:'Emily Chen was contacted via email',time:'2 days ago',color:'var(--cyan)'},
+  {text:'James Liu marked as lost',time:'3 days ago',color:'var(--pink)'},
+  {text:'Sara Johnson signed the contract',time:'5 days ago',color:'var(--green)'},
+];
+
+const monthlyData = {
+  labels:['Jan','Feb','Mar','Apr','May','Jun'],
+  leads:[4,7,5,9,11,12],
+  conversions:[1,2,2,4,3,3]
+};
+
+let currentFilter = 'all';
+let currentSearch = '';
+let nextId = 13;
+
+const avatarColors = ['linear-gradient(135deg,#7c5cfc,#00d4ff)','linear-gradient(135deg,#ff4d8d,#ff8c42)','linear-gradient(135deg,#00e5a0,#00c9b1)','linear-gradient(135deg,#ffd166,#ff8c42)','linear-gradient(135deg,#5b7cfa,#9b74ff)'];
+const getAvatarColor = id => avatarColors[id % avatarColors.length];
+
+/* ═══ UTIL ═══ */
+const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1);
+const formatDate = d => new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const sourceIcon = s=>({Website:'🌐',LinkedIn:'💼',Referral:'🤝',Instagram:'📸',Email:'✉️',Google:'🔍',Twitter:'🐦'}[s]||'📌');
+const priorityLabel = p=>({hot:'🔥 Hot',warm:'🔶 Warm',cold:'❄️ Cold'}[p]||p);
+const priorityCls = p=>({hot:'pd-hot',warm:'pd-warm',cold:'pd-cold'}[p]||'');
+const scoreColor = s => s>=70?'var(--green)':s>=40?'var(--orange)':'var(--cyan)';
+
+function getFiltered(){
+  return leads.filter(l=>{
+    const mf = currentFilter==='all'||l.status===currentFilter;
+    const q = currentSearch.toLowerCase();
+    const ms = !q||l.name.toLowerCase().includes(q)||l.email.toLowerCase().includes(q)||(l.company||'').toLowerCase().includes(q);
+    return mf && ms;
+  });
+}
+
+/* ═══ VIEWS ═══ */
+function switchView(name, el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  const titles = {dashboard:'📊 Dashboard',leads:'👥 All Leads',kanban:'🗂️ Kanban Board',analytics:'📈 Analytics',followup:'📅 Follow-Ups',settings:'⚙️ Settings'};
+  const subs = {dashboard:'Overview of your lead pipeline',leads:'Manage and track all leads',kanban:'Drag & visual pipeline view',analytics:'Deep-dive into your data',followup:'Leads that need attention',settings:'Preferences & configuration'};
+  document.getElementById('page-title').textContent = titles[name]||name;
+  document.getElementById('page-sub').textContent = subs[name]||'';
+  if(name==='kanban') renderKanban();
+  if(name==='analytics') renderAnalytics();
+  if(name==='leads') renderTable();
+  if(name==='followup') renderFollowUp();
+}
+function switchViewByName(name){
+  const items = document.querySelectorAll('.nav-item');
+  switchView(name, items[{dashboard:0,leads:1,kanban:2,analytics:3,followup:4}[name]||0]);
+}
+
+/* ═══ STATS ═══ */
+function updateStats(){
+  const cnt = s=>leads.filter(l=>l.status===s).length;
+  document.getElementById('s-total').textContent = leads.length;
+  document.getElementById('s-new').textContent = cnt('new');
+  document.getElementById('s-contacted').textContent = cnt('contacted');
+  document.getElementById('s-converted').textContent = cnt('converted');
+  document.getElementById('s-lost').textContent = cnt('lost');
+  document.getElementById('nav-badge').textContent = leads.length;
+  const fu = leads.filter(l=>l.status==='contacted').length;
+  document.getElementById('fu-badge').textContent = fu;
+  updateDonut();
+  updateFunnel();
+  updatePipeline();
+  updateBarChart();
+  updateActivity();
+}
+
+/* ═══ DONUT ═══ */
+function updateDonut(){
+  const total = leads.length||1;
+  const cts = {new:leads.filter(l=>l.status==='new').length,contacted:leads.filter(l=>l.status==='contacted').length,converted:leads.filter(l=>l.status==='converted').length,lost:leads.filter(l=>l.status==='lost').length};
+  const clrs = {new:'var(--yellow)',contacted:'var(--cyan)',converted:'var(--green)',lost:'var(--pink)'};
+  const C = 251.2;
+  let offset = 0;
+  const keys = ['new','contacted','converted','lost'];
+  const ids = {new:'d-new',contacted:'d-con',converted:'d-cvt',lost:'d-lst'};
+  keys.forEach(k=>{
+    const pct = cts[k]/total;
+    const arc = C*pct;
+    const el = document.getElementById(ids[k]);
+    el.style.strokeDasharray = `${arc} ${C-arc}`;
+    el.style.strokeDashoffset = -offset;
+    offset += arc;
+  });
+  document.getElementById('donut-legend').innerHTML = keys.map(k=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${clrs[k]}"></div>
+      <span style="font-size:12px;color:var(--muted)">${capitalize(k)}</span>
+      <span class="legend-count" style="color:${clrs[k]}">${cts[k]}</span>
+    </div>
+  `).join('');
+}
+
+/* ═══ FUNNEL ═══ */
+function updateFunnel(){
+  const total = leads.length||1;
+  const stages = [
+    {label:'Total',count:leads.length,color:'var(--purple)'},
+    {label:'Contacted',count:leads.filter(l=>l.status==='contacted'||l.status==='converted').length,color:'var(--cyan)'},
+    {label:'Converted',count:leads.filter(l=>l.status==='converted').length,color:'var(--green)'},
+  ];
+  document.getElementById('funnel').innerHTML = stages.map(s=>`
+    <div class="funnel-row">
+      <div class="funnel-label">${s.label}</div>
+      <div class="funnel-bg">
+        <div class="funnel-fill" style="width:${Math.round(s.count/total*100)}%;background:${s.color}">
+          ${s.count}
+        </div>
+      </div>
+      <div class="funnel-pct" style="color:${s.color}">${Math.round(s.count/total*100)}%</div>
+    </div>
+  `).join('');
+}
+
+/* ═══ PIPELINE ═══ */
+function updatePipeline(){
+  const total = leads.length||1;
+  const stages = ['new','contacted','converted','lost'];
+  const clrs = {new:'var(--yellow)',contacted:'var(--cyan)',converted:'var(--green)',lost:'var(--pink)'};
+  document.getElementById('pipeline-bars').innerHTML = stages.map(k=>{
+    const v = leads.filter(l=>l.status===k).length;
+    return `<div class="pipe-row">
+      <div class="pipe-name" style="color:${clrs[k]}">${capitalize(k)}</div>
+      <div class="pipe-bg"><div class="pipe-fill" style="width:${Math.round(v/total*100)}%;background:${clrs[k]}"></div></div>
+      <div class="pipe-val" style="color:${clrs[k]}">${v}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══ BAR CHART ═══ */
+function updateBarChart(){
+  const max = Math.max(...monthlyData.leads);
+  document.getElementById('bar-chart').innerHTML = monthlyData.labels.map((lbl,i)=>`
+    <div class="bar-col">
+      <div style="display:flex;gap:3px;align-items:flex-end;height:100px;width:100%">
+        <div class="bar-fill" style="flex:1;height:${Math.round(monthlyData.leads[i]/max*100)}%;background:linear-gradient(to top,var(--purple),var(--violet))">
+          <div class="bar-tip">${monthlyData.leads[i]} leads</div>
+        </div>
+        <div class="bar-fill" style="flex:1;height:${Math.round(monthlyData.conversions[i]/max*100)}%;background:linear-gradient(to top,var(--green),var(--teal))">
+          <div class="bar-tip">${monthlyData.conversions[i]} converted</div>
+        </div>
+      </div>
+      <div class="bar-label">${lbl}</div>
+    </div>
+  `).join('');
+  // analytics bar
+  const ab = document.getElementById('analytics-bar');
+  if(ab) ab.innerHTML = document.getElementById('bar-chart').innerHTML;
+}
+
+/* ═══ ACTIVITY ═══ */
+function updateActivity(){
+  document.getElementById('activity-feed').innerHTML = activities.slice(0,5).map(a=>`
+    <div class="activity-item">
+      <div class="activity-dot" style="background:${a.color}"></div>
+      <div>
+        <div class="activity-txt">${a.text}</div>
+        <div class="activity-time">${a.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ═══ TABLE ═══ */
+function renderTable(){
+  const list = getFiltered();
+  document.getElementById('table-count').textContent = `· ${list.length} records`;
+  document.getElementById('leads-tbody').innerHTML = list.length ? list.map(l=>`
+    <tr>
+      <td>
+        <div class="lead-info">
+          <div class="name">${l.name}</div>
+          <div class="email">${l.email}</div>
+          ${l.company?`<div class="company">🏢 ${l.company}</div>`:''}
+        </div>
+      </td>
+      <td><span class="priority-dot ${priorityCls(l.priority)}">${priorityLabel(l.priority)}</span></td>
+      <td>
+        <div class="score-wrap">
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:${l.score}%;background:${scoreColor(l.score)}"></div></div>
+          <div class="score-num" style="color:${scoreColor(l.score)}">${l.score}</div>
+        </div>
+      </td>
+      <td><span class="source-badge ${l.source.toLowerCase()}">${sourceIcon(l.source)} ${l.source}</span></td>
+      <td><span class="status-pill ${l.status}" onclick="cycleStatus(${l.id})" title="Click to cycle status">${capitalize(l.status)}</span></td>
+      <td style="color:var(--muted);font-size:12.5px">${formatDate(l.date)}</td>
+      <td>
+        <div class="action-btns">
+          <div class="iBtn" onclick="openDetail(${l.id})" title="View & Edit">👁</div>
+          <div class="iBtn" onclick="openEmailLead(${l.id})" title="Email Template">✉️</div>
+          <div class="iBtn del" onclick="deleteLead(${l.id})" title="Delete">🗑</div>
+        </div>
+      </td>
+    </tr>
+  `).join('') : `<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🔍</div><div style="font-size:14px;font-weight:600">No leads found</div><div style="font-size:12px">Try a different filter or add a new lead</div></div></td></tr>`;
+  updateStats();
+}
+
+/* ═══ KANBAN ═══ */
+function renderKanban(){
+  const statuses = ['new','contacted','converted','lost'];
+  statuses.forEach(s=>{
+    const col = leads.filter(l=>l.status===s);
+    document.getElementById('kc-'+s).textContent = col.length;
+    document.getElementById('k-'+s).innerHTML = col.map(l=>`
+      <div class="k-card" onclick="openDetail(${l.id})">
+        <div class="k-name">${l.name}</div>
+        <div class="k-company">${l.company||l.email}</div>
+        <div class="k-foot">
+          <span class="source-badge ${l.source.toLowerCase()}" style="font-size:10.5px;padding:3px 7px">${sourceIcon(l.source)} ${l.source}</span>
+          <span class="k-score" style="color:${scoreColor(l.score)}">${l.score}</span>
+          <span class="k-notes-icon">💬 ${l.notes.length}</span>
+          <span class="priority-dot ${priorityCls(l.priority)}" style="font-size:10px">${priorityLabel(l.priority)}</span>
+        </div>
+      </div>
+    `).join('') || `<div style="text-align:center;padding:20px;color:var(--dim);font-size:12px">No leads here</div>`;
+  });
+}
+
+/* ═══ ANALYTICS ═══ */
+function renderAnalytics(){
+  const total = leads.length||1;
+  const converted = leads.filter(l=>l.status==='converted').length;
+  const avgScore = Math.round(leads.reduce((a,l)=>a+l.score,0)/total);
+  const hot = leads.filter(l=>l.score>=70).length;
+  const fu = leads.filter(l=>l.status==='contacted').length;
+  const srcCounts = {};
+  leads.forEach(l=>srcCounts[l.source]=(srcCounts[l.source]||0)+1);
+  const topSrc = Object.entries(srcCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  document.getElementById('a-conv-rate').textContent = Math.round(converted/total*100)+'%';
+  document.getElementById('a-avg-score').textContent = avgScore;
+  document.getElementById('a-hot').textContent = hot;
+  document.getElementById('a-fu').textContent = fu;
+  document.getElementById('a-top-src').textContent = topSrc ? sourceIcon(topSrc[0])+' '+topSrc[0] : '—';
+
+  const srcColors = ['var(--purple)','var(--cyan)','var(--green)','var(--orange)','var(--pink)','var(--yellow)','var(--indigo)'];
+  const sortedSrc = Object.entries(srcCounts).sort((a,b)=>b[1]-a[1]);
+  const maxSrc = sortedSrc[0]?.[1]||1;
+  document.getElementById('src-bars').innerHTML = sortedSrc.map(([src,cnt],i)=>`
+    <div class="src-bar-row">
+      <div class="src-bar-name">${sourceIcon(src)} ${src}</div>
+      <div class="src-bar-bg"><div class="src-bar-fill" style="width:${Math.round(cnt/maxSrc*100)}%;background:${srcColors[i%srcColors.length]}"></div></div>
+      <div class="src-bar-val" style="color:${srcColors[i%srcColors.length]}">${cnt}</div>
+    </div>
+  `).join('');
+
+  const priCounts = {hot:leads.filter(l=>l.priority==='hot').length,warm:leads.filter(l=>l.priority==='warm').length,cold:leads.filter(l=>l.priority==='cold').length};
+  document.getElementById('priority-dist').innerHTML = Object.entries(priCounts).map(([p,c])=>`
+    <div class="pipe-row">
+      <div class="pipe-name">${priorityLabel(p)}</div>
+      <div class="pipe-bg"><div class="pipe-fill" style="width:${Math.round(c/total*100)}%;background:${{hot:'var(--red)',warm:'var(--orange)',cold:'var(--cyan)'}[p]}"></div></div>
+      <div class="pipe-val" style="color:${{hot:'var(--red)',warm:'var(--orange)',cold:'var(--cyan)'}[p]}">${c}</div>
+    </div>
+  `).join('');
+
+  updateBarChart();
+}
+
+/* ═══ FOLLOW-UP ═══ */
+function renderFollowUp(){
+  const fu = leads.filter(l=>l.status==='contacted');
+  document.getElementById('fu-tbody').innerHTML = fu.length ? fu.map(l=>`
+    <tr>
+      <td>
+        <div class="lead-info">
+          <div class="name">${l.name}</div>
+          <div class="email">${l.email}</div>
+        </div>
+      </td>
+      <td><span class="source-badge ${l.source.toLowerCase()}">${sourceIcon(l.source)} ${l.source}</span></td>
+      <td><div class="score-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:${l.score}%;background:${scoreColor(l.score)}"></div></div><div class="score-num" style="color:${scoreColor(l.score)}">${l.score}</div></div></td>
+      <td style="color:var(--muted);font-size:12.5px">${formatDate(l.date)}</td>
+      <td style="color:var(--muted);font-size:12px">${l.notes[l.notes.length-1]?.substring(0,40)||'No notes'}…</td>
+      <td>
+        <div class="action-btns">
+          <div class="iBtn" onclick="openDetail(${l.id})">👁</div>
+          <div class="iBtn" onclick="openEmailLead(${l.id})">✉️</div>
+        </div>
+      </td>
+    </tr>
+  `).join('') : `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">✅</div><div style="font-size:14px;font-weight:600">All caught up!</div><div style="font-size:12px">No leads need follow-up right now</div></div></td></tr>`;
+}
+
+/* ═══ ACTIONS ═══ */
+function setFilter(f, el){
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderTable();
+}
+function setFilterFromStat(f){
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach((c,i)=>{
+    c.classList.toggle('active', ['all','new','contacted','converted','lost'][i]===f);
+  });
+  renderTable();
+}
+function globalSearch(q){ currentSearch=q; renderTable(); }
+function sortLeads(v){
+  if(v==='date-desc') leads.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  else if(v==='date-asc') leads.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  else if(v==='name') leads.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(v==='score-desc') leads.sort((a,b)=>b.score-a.score);
+  else if(v==='status') leads.sort((a,b)=>a.status.localeCompare(b.status));
+  renderTable();
+}
+function cycleStatus(id){
+  const order=['new','contacted','converted','lost'];
+  const l=leads.find(x=>x.id===id);
+  l.status=order[(order.indexOf(l.status)+1)%order.length];
+  const clrs={new:'var(--yellow)',contacted:'var(--cyan)',converted:'var(--green)',lost:'var(--pink)'};
+  activities.unshift({text:`${l.name} moved to ${capitalize(l.status)}`,time:'Just now',color:clrs[l.status]});
+  activities=activities.slice(0,6);
+  renderTable();
+  toast(`Status → ${capitalize(l.status)} ✓`,'var(--green)');
+}
+function deleteLead(id){
+  if(!confirm('Delete this lead? This cannot be undone.')) return;
+  leads=leads.filter(l=>l.id!==id);
+  renderTable();
+  toast('Lead deleted','var(--pink)');
+}
+
+/* ═══ ADD LEAD ═══ */
+function openAddModal(){ document.getElementById('modal-add').classList.add('open'); }
+function addLead(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  if(!name||!email){toast('Name and email required','var(--orange)');return;}
+  const l={
+    id:nextId++,name,email,
+    phone:document.getElementById('f-phone').value.trim(),
+    company:document.getElementById('f-company').value.trim(),
+    source:document.getElementById('f-source').value,
+    status:document.getElementById('f-status').value,
+    priority:document.getElementById('f-priority').value,
+    score:parseInt(document.getElementById('f-score').value)||50,
+    notes:document.getElementById('f-notes').value.trim()?[document.getElementById('f-notes').value.trim()]:[],
+    date:new Date().toISOString().split('T')[0]
+  };
+  leads.unshift(l);
+  activities.unshift({text:`New lead: ${name} added`,time:'Just now',color:'var(--violet)'});
+  activities=activities.slice(0,6);
+  ['f-name','f-email','f-phone','f-company','f-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-score').value='50';
+  closeModal('modal-add');
+  renderTable();
+  toast('Lead added! 🎉','var(--green)');
+}
+
+/* ═══ DETAIL ═══ */
+function openDetail(id){
+  const l=leads.find(x=>x.id===id);
+  if(!l) return;
+  const init=l.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('detail-content').innerHTML=`
+    <div class="detail-hero">
+      <div class="big-av" style="background:${getAvatarColor(l.id)}">${init}</div>
+      <div style="flex:1">
+        <div class="d-name">${l.name}</div>
+        <div class="d-sub">${l.email}${l.company?' · 🏢 '+l.company:''}</div>
+        <div class="d-meta">
+          <span class="status-pill ${l.status}">${capitalize(l.status)}</span>
+          <span class="source-badge ${l.source.toLowerCase()}">${sourceIcon(l.source)} ${l.source}</span>
+          <span class="priority-dot ${priorityCls(l.priority)}" style="font-size:12px">${priorityLabel(l.priority)}</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding:18px 24px">
+      <div class="sec-head">Contact Info</div>
+      <div class="info-grid">
+        <div class="info-tile"><div class="it-label">Phone</div><div class="it-val">${l.phone||'Not provided'}</div></div>
+        <div class="info-tile"><div class="it-label">Date Added</div><div class="it-val">${formatDate(l.date)}</div></div>
+        <div class="info-tile"><div class="it-label">Lead Score</div>
+          <div class="it-val" style="color:${scoreColor(l.score)}">
+            <span>${l.score}/100</span>
+            <input type="range" min="0" max="100" value="${l.score}" class="score-slider" style="display:block;width:100%;margin-top:6px" oninput="updateScore(${l.id},this.value,this)">
+          </div>
+        </div>
+        <div class="info-tile"><div class="it-label">Notes Count</div><div class="it-val">${l.notes.length} notes</div></div>
+      </div>
+
+      <div class="sec-head">Update Status</div>
+      <div class="status-opt-row">
+        ${['new','contacted','converted','lost'].map(s=>`
+          <button class="s-opt ${l.status===s?'active':''}" onclick="changeStatus(${l.id},'${s}',this)">${capitalize(s)}</button>
+        `).join('')}
+      </div>
+
+      <div class="sec-head">Priority</div>
+      <div class="status-opt-row">
+        ${['hot','warm','cold'].map(p=>`
+          <button class="s-opt ${l.priority===p?'active':''}" onclick="changePriority(${l.id},'${p}',this)">${priorityLabel(p)}</button>
+        `).join('')}
+      </div>
+
+      <div class="sec-head">Notes & Follow-Ups</div>
+      <div class="notes-list" id="detail-notes">
+        ${l.notes.length?l.notes.map((n,i)=>`
+          <div class="note-card">
+            <div class="note-txt">${n}</div>
+            <div class="note-time">📝 Note ${i+1}</div>
+          </div>
+        `).join(''):`<div style="color:var(--dim);font-size:13px;padding:6px 0">No notes yet — add the first one!</div>`}
+      </div>
+      <div class="note-add">
+        <input id="ni-${l.id}" placeholder="Write a follow-up note…" style="flex:1">
+        <button class="btn btn-primary" onclick="addNote(${l.id})">Add</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-detail').classList.add('open');
+}
+
+function updateScore(id,val,input){
+  const l=leads.find(x=>x.id===id);
+  l.score=parseInt(val);
+  input.previousElementSibling.textContent=val+'/100';
+  input.previousElementSibling.style.color=scoreColor(l.score);
+  renderTable();
+}
+
+function changeStatus(id,status,el){
+  const l=leads.find(x=>x.id===id);
+  l.status=status;
+  el.closest('.status-opt-row').querySelectorAll('.s-opt').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const clrs={new:'var(--yellow)',contacted:'var(--cyan)',converted:'var(--green)',lost:'var(--pink)'};
+  activities.unshift({text:`${l.name} → ${capitalize(status)}`,time:'Just now',color:clrs[status]});
+  activities=activities.slice(0,6);
+  renderTable();
+  toast(`Status → ${capitalize(status)}`,'var(--green)');
+}
+
+function changePriority(id,priority,el){
+  leads.find(x=>x.id===id).priority=priority;
+  el.closest('.status-opt-row').querySelectorAll('.s-opt').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderTable();
+  toast(`Priority → ${capitalize(priority)}`,'var(--orange)');
+}
+
+function addNote(id){
+  const input=document.getElementById('ni-'+id);
+  const txt=input.value.trim();
+  if(!txt) return;
+  const l=leads.find(x=>x.id===id);
+  l.notes.push(txt);
+  input.value='';
+  const container=document.getElementById('detail-notes');
+  const div=document.createElement('div');
+  div.className='note-card';
+  div.innerHTML=`<div class="note-txt">${txt}</div><div class="note-time">📝 Note ${l.notes.length} · Just now</div>`;
+  if(container.firstChild?.style?.color) container.innerHTML='';
+  container.appendChild(div);
+  activities.unshift({text:`Note added for ${l.name}`,time:'Just now',color:'var(--cyan)'});
+  activities=activities.slice(0,6);
+  updateActivity();
+  toast('Note saved ✓','var(--cyan)');
+}
+
+/* ═══ EMAIL TEMPLATES ═══ */
+const emailTemplates=[
+  {icon:'👋',name:'Introduction',desc:'First contact after form submission',subject:'Excited to connect with you!',body:(n,c)=>`Hi ${n},\n\nThank you for reaching out to us! We noticed your interest and wanted to personally connect.\n\nAt ${c||'our company'}, we specialize in delivering results that matter. I'd love to learn more about your goals and see how we can help.\n\nWould you be open to a quick 15-minute call this week?\n\nBest regards,\nAdmin`},
+  {icon:'📝',name:'Proposal Follow-Up',desc:'After sending a proposal',subject:'Following up on our proposal',body:(n,c)=>`Hi ${n},\n\nI hope you've had a chance to review the proposal we sent over. I wanted to check in and see if you had any questions.\n\nWe're confident the solution we've outlined is a perfect fit for ${c||'your company'}.\n\nHappy to jump on a call or answer anything via email. What works best for you?\n\nWarm regards,\nAdmin`},
+  {icon:'🎉',name:'Deal Won',desc:'Welcome a new client',subject:'Welcome to the family! 🎉',body:(n,c)=>`Hi ${n},\n\nWelcome aboard! We're absolutely thrilled to be working with ${c||'you'}.\n\nOur team is already getting ready to kick things off. You'll hear from your dedicated project manager within 24 hours with onboarding details.\n\nThank you for trusting us — we can't wait to deliver amazing results!\n\nExcitedly,\nAdmin`},
+  {icon:'💌',name:'Re-engagement',desc:'Win back a lost lead',subject:'We have something new for you',body:(n,c)=>`Hi ${n},\n\nI know it's been a while since we last spoke, and I completely respect that the timing wasn't right.\n\nWe've since launched some new offerings that I think could be a great fit for ${c||'your business'}. No pressure at all — I just thought of you and wanted to share.\n\nWould love to reconnect if you're open to it!\n\nBest,\nAdmin`},
+];
+
+let selectedTpl = 0;
+let emailLeadId = null;
+
+function openEmailTpl(){
+  emailLeadId=null;
+  document.getElementById('tpl-to').value='';
+  renderTplGrid();
+  document.getElementById('modal-email').classList.add('open');
+}
+function openEmailLead(id){
+  emailLeadId=id;
+  const l=leads.find(x=>x.id===id);
+  document.getElementById('tpl-to').value=l.email;
+  renderTplGrid(l);
+  document.getElementById('modal-email').classList.add('open');
+}
+function renderTplGrid(l){
+  document.getElementById('tpl-grid').innerHTML=emailTemplates.map((t,i)=>`
+    <div class="tpl-card ${i===selectedTpl?'selected':''}" onclick="selectTpl(${i},${l?JSON.stringify(l).replace(/"/g,'&quot;'):'null'})">
+      <div class="tpl-icon">${t.icon}</div>
+      <div class="tpl-name">${t.name}</div>
+      <div class="tpl-desc">${t.desc}</div>
+    </div>
+  `).join('');
+  selectTpl(selectedTpl,l||null);
+}
+function selectTpl(i,l){
+  selectedTpl=i;
+  const t=emailTemplates[i];
+  const n=l?.name||'[Lead Name]';
+  const c=l?.company||'[Company]';
+  document.getElementById('tpl-subject').value=t.subject;
+  document.getElementById('tpl-preview').textContent=t.body(n,c);
+  document.querySelectorAll('.tpl-card').forEach((el,idx)=>el.classList.toggle('selected',idx===i));
+}
+function sendEmail(){
+  const body=document.getElementById('tpl-preview').textContent;
+  const subj=document.getElementById('tpl-subject').value;
+  const to=document.getElementById('tpl-to').value;
+  navigator.clipboard?.writeText(body).then(()=>toast('Email body copied!','var(--cyan)'));
+  const mailto=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  window.open(mailto,'_blank');
+}
+
+/* ═══ EXPORT CSV ═══ */
+function exportCSV(){
+  const headers=['ID','Name','Email','Phone','Company','Source','Status','Priority','Score','Date','Notes'];
+  const rows=leads.map(l=>[l.id,l.name,l.email,l.phone||'',l.company||'',l.source,l.status,l.priority,l.score,l.date,`"${l.notes.join(' | ')}"`]);
+  const csv=[headers,...rows].map(r=>r.join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`leads_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  toast('CSV exported! ⬇️','var(--green)');
+}
+
+/* ═══ THEME ═══ */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  ['tbDark','tbLight','stbDark','stbLight'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle('on',id.includes(t==='dark'?'Dark':'Light'));
+  });
+}
+
+/* ═══ MODALS ═══ */
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+
+/* ═══ TOAST ═══ */
+function toast(msg,color='var(--green)'){
+  const stack=document.getElementById('toast-stack');
+  const div=document.createElement('div');
+  div.className='toast';
+  div.innerHTML=`<div class="toast-dot" style="background:${color}"></div><span>${msg}</span>`;
+  stack.appendChild(div);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>div.classList.add('show')));
+  setTimeout(()=>{ div.classList.remove('show'); setTimeout(()=>div.remove(),400); },2800);
+}
+
+/* ═══ INIT ═══ */
+function initData(){ renderTable(); updateStats(); }
+initData();
+</script>
+</body>
+</html>
